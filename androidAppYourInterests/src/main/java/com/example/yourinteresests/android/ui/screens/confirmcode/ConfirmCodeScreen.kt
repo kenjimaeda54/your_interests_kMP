@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -48,6 +49,7 @@ fun ConfirmCodeScreen(phone: String, navController: NavHostController) {
     }
     val viewModel = viewModel<AuthSapabaseViewModel>()
     val verifyCode by viewModel.successVerifyCodeOTP.collectAsState()
+    val localFocus = LocalFocusManager.current
     var timer by remember { mutableIntStateOf(60) }
 
     LaunchedEffect(key1 = timer) {
@@ -91,10 +93,11 @@ fun ConfirmCodeScreen(phone: String, navController: NavHostController) {
                 color = MaterialTheme.colorScheme.primaryContainer,
 
                 )
-            OtpTextField(otpText = optTextField, onOtpTextChange ={ value,_ ->
+            OtpTextField(otpText = optTextField, onOtpTextChange ={ value, isComplete ->
                 optTextField = value
+                if (isComplete) viewModel.verifyCodeOTP(phone, value)
             } , sizeInput = 60.dp) {
-               viewModel.verifyCodeOTP(phone, optTextField)
+               localFocus.clearFocus()
             }
             if (timer > 0) {
                 Box(

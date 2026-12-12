@@ -6,7 +6,8 @@ data class PlacesNearbyModel(
     val address: String,
     val name: String,
     val distance: Int,
-    val fsqId: String
+    val fsqId: String,
+    val icon: String = ""
 )
 
 
@@ -17,17 +18,16 @@ data class  GeocodeModel(
 )
 
 
-
-
 fun PlacesNearbyResultResponse.toPlacesNearbyModel() = PlacesNearbyModel(
-    fsqId = fsq_id,
+    fsqId = fsq_place_id,
     name = name,
-    distance = distance,
+    distance = distance ?: 0,
     geocode = GeocodeModel(
-        latitude = geocodes.main.latitude,
-        longitude =  geocodes.main.longitude
+        latitude = latitude,
+        longitude = longitude
     ),
-    address = location.formatted_address
+    address = location.formatted_address,
+    icon = categories.firstOrNull()?.let { "${it.icon.prefix}64${it.icon.suffix}" } ?: ""
 )
 
 
@@ -42,10 +42,3 @@ data class  PhotosPlacesWithRelationNearbyModel(
     val places: PlacesNearbyModel,
     val fsqId: String
 )
-
-fun PhotoPlacesEntityResponse.toPhotoPlacesModel(): PhotoPlacesModel {
-    return PhotoPlacesModel(
-        id = id,
-        icon = "${prefix}original${suffix}"
-    )
-}

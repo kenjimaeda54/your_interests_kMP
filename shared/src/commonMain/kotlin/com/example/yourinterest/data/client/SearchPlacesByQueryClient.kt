@@ -14,7 +14,7 @@ class SearchPlacesByQueryClient(private val ktorApi: KtorApi) : KtorApi by ktorA
         longitude: Double
     ): DataOrException<PlacesNearbyEntity  , Exception, Boolean> {
         return try {
-            val result = client.get("/v3/places/search?query=$query&ll=${latitude},${longitude}")
+            val result = client.get("/places/search?query=$query&ll=${latitude},${longitude}")
             if (result.status != HttpStatusCode.OK) {
                 throw Exception("Error fetching places by query")
             }

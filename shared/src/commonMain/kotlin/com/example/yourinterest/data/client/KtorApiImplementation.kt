@@ -11,7 +11,7 @@ import kotlinx.serialization.json.Json
 
 class KtorApiImplementation() : KtorApi {
     private val apiKey = BuildConfig.API_KEY
-    private val apiURl = "https://api.foursquare.com"
+    private val apiURl = "https://places-api.foursquare.com"
 
 
     override val client = HttpClient {
@@ -21,7 +21,8 @@ class KtorApiImplementation() : KtorApi {
                 protocol = URLProtocol.HTTPS
             }
             headers {
-                append("Authorization", apiKey)
+                append("Authorization", "Bearer $apiKey")
+                append("X-Places-Api-Version", "2025-06-17")
             }
         }
         //https://ktor.io/docs/client-basic-auth.html auth no ktor

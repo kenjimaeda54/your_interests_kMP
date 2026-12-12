@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -36,6 +37,9 @@ fun RowInformationPlace(modifier: Modifier = Modifier, place: PhotosPlacesWithRe
                 .build(),
             contentDescription = "Image Place",
             contentScale = ContentScale.FillBounds,
+            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(
+               Color(0xFF1565C0)
+            ),
         )
         Text(
             text = place.places.name,

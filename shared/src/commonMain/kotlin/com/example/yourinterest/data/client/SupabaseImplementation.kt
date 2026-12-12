@@ -11,7 +11,7 @@ import io.github.jan.supabase.storage.Storage
 class SupabaseImplementation() : SupabaseClient {
     val supabaseKey = BuildConfig.SUPABASE_KEY
     override var supabase = createSupabaseClient(
-        supabaseUrl = "https://xupsqneufzoezuxydbks.supabase.co",
+        supabaseUrl = "https://xoptzhcgferuigfrypkt.supabase.co",
         supabaseKey = supabaseKey
     ) {
         install(Auth)

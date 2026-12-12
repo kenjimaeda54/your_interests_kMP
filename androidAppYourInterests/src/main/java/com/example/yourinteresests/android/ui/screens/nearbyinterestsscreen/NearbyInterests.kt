@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -142,6 +143,9 @@ fun NearbyInterests(isShowBottomBar: MutableState<Boolean>) {
                                             contentDescription = "Image marker",
                                             contentScale = ContentScale.FillBounds,
                                             filterQuality = FilterQuality.High,
+                                            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(
+                                                Color(0xFF1565C0)
+                                            ),
                                             modifier = Modifier
                                                 .size(40.dp)
                                                 .clip(
@@ -152,11 +156,11 @@ fun NearbyInterests(isShowBottomBar: MutableState<Boolean>) {
                                         text = it.places.name,
                                         modifier = Modifier
                                             .background(
-                                                MaterialTheme.colorScheme.tertiary,
+                                                Color(0xFFFFC107),
                                                 shape = RoundedCornerShape(corner = CornerSize(10.dp))
                                             )
                                             .padding(5.dp),
-                                        color = MaterialTheme.colorScheme.onTertiary,
+                                        color = Color(0xFF1A1A1A),
                                         fontFamily = fontsKulimPark,
                                         fontWeight = FontWeight.Light,
                                         fontSize = 13.sp

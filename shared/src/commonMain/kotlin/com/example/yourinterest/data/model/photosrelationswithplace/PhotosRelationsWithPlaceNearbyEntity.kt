@@ -11,44 +11,28 @@ data class PlacesNearbyEntity(
 
 @Serializable
 data class PlacesNearbyResultResponse(
-    val fsq_id: String,
-    val geocodes: Geocodes,
-    val distance: Int,
+    val fsq_place_id: String,
+    val latitude: Double,
+    val longitude: Double,
+    val distance: Int? = null,
     val location: Location,
-    val name: String
-
+    val name: String,
+    val categories: List<Category> = emptyList()
 )
 
-
+@Serializable
+data class Category(
+    val name: String,
+    val icon: Icon
+)
 
 @Serializable
-data class Icon(
+data class  Icon(
     val prefix: String,
     val suffix: String
-)
-
-@Serializable
-data class  Geocodes(
-    val main: GeocodesMain
-)
-
-@Serializable
-data class  GeocodesMain(
-    val latitude: Double,
-    val longitude: Double
 )
 
 @Serializable
 data class  Location(
     val formatted_address: String
-)
-
-
-
-
-@Serializable
-data class PhotoPlacesEntityResponse(
-    val id: String,
-    val prefix: String,
-    val suffix: String
 )
