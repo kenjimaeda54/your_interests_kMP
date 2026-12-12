@@ -29,7 +29,6 @@ O objetivo é resolver um problema comum de forma elegante: **"o que tem perto d
 
 > **Histórico:** projeto construído em **30 de julho de 2024**  e evoluído 12 dezembro 2026. A camada de domínio, dados e view models é compartilhada no módulo `shared`; a interface é nativa em Compose Multiplatform (Android) e SwiftUI (iOS).
 
-- Publicação: [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity/7239980687372521473/)
 - Repositório iOS relacionado: [todo_sophisticated_swiftUi](https://github.com/kenjimaeda54/todo_sophisticated_swiftUi)
 
 ---
