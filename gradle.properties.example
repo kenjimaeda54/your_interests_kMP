@@ -1,0 +1,6 @@
+# Copy this file to gradle.properties and fill in the real values locally.
+# gradle.properties is gitignored; never commit real tokens.
+
+# Mapbox download token (secret, starts with "sk."). Used by settings.gradle.kts
+# to authenticate against the Mapbox Maven repository.
+MAPBOX_DOWNLOADS_TOKEN=YOUR_MAPBOX_DOWNLOADS_TOKEN
